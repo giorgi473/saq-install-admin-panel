@@ -4,6 +4,7 @@ import { Noto_Sans_Georgian } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
+import { AuthSyncProvider } from "@/components/AuthSyncProvider";
 
 const georgianFont = Noto_Sans_Georgian({
   subsets: ["georgian", "latin"],
@@ -28,21 +29,27 @@ export default function RootLayout({
       afterSignUpUrl="/dashboard"
       appearance={{
         elements: {
-          card: "bg-slate-900",
-          popoverCard: "bg-slate-900 border-slate-800",
-          popoverActionButton: "text-white hover:bg-slate-800",
+          card: "bg-slate-900 border border-slate-800",
+          formFieldInput: "bg-slate-800 border border-slate-700 text-white",
+          formFieldLabel: "text-slate-200",
+          primaryButton:
+            "bg-blue-600 hover:bg-blue-700 text-white font-semibold",
+          dividerLine: "bg-slate-700",
+          footerActionLink: "text-blue-400 hover:text-blue-300",
         },
       }}
     >
-      <html lang="en" className={`${georgianFont.variable}`}>
-        <head>
-          <link rel="icon" href="/logo/logo.svg" sizes="any" />
-        </head>
-        <body className={`font-georgian antialiased`}>
-          {children}
-          <Analytics />
-        </body>
-      </html>
+      <AuthSyncProvider>
+        <html lang="en" className={`${georgianFont.variable}`}>
+          <head>
+            <link rel="icon" href="/logo/logo.svg" sizes="any" />
+          </head>
+          <body className={`font-georgian antialiased`}>
+            {children}
+            <Analytics />
+          </body>
+        </html>
+      </AuthSyncProvider>
     </ClerkProvider>
   );
 }

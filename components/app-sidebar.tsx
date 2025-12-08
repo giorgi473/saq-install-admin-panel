@@ -165,14 +165,13 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="flex gap-2 mt-0.5 mb-5">
+          <SidebarGroupLabel className="flex gap-2 mt-0.5 mb-7">
             <Image
-              src={"/logo/logo.svg"}
+              src={"/logo/logo.png"}
               alt="image logo"
-              width={39}
-              height={39}
+              width={200}
+              height={200}
             />
-            <span className="text-lg">Admin Panel</span>
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="space-y-2">

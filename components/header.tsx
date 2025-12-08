@@ -25,8 +25,6 @@ export function Header() {
         </div>
         <div className="flex-1 sm:hidden" />
 
-        {/* <UserButton /> */}
-
         <UserButton
           appearance={{
             elements: {
